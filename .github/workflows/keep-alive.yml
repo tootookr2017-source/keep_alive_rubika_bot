@@ -1,0 +1,15 @@
+name: Keep HF Space Alive (Private)
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping-private-space:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send authenticated request to private Space
+        run: |
+          curl -I -X GET "https://huggingface.co/spaces/MobinMobin/Mobin2/" \
+          -H "Authorization: Bearer ${{ secrets.HF_TOKEN }}"
